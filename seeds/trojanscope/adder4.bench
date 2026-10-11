@@ -1,0 +1,56 @@
+# adder4.bench - clean 4-bit ripple-carry adder, written gate by gate.
+# Part of TrojanScope (Gana Waleed). Golden reference for adder4_trojan.bench.
+#
+#   {cout, s3, s2, s1, s0} = a[3:0] + b[3:0] + cin
+#
+# Each full-adder stage i uses five gates:
+#   p_i = a_i XOR b_i          propagate
+#   s_i = p_i XOR c_i          sum bit
+#   g_i = a_i AND b_i          generate
+#   t_i = p_i AND c_i          carry through
+#   c_(i+1) = g_i OR t_i       carry out
+# (c0 is the input cin, c4 is the output cout.)
+
+INPUT(a0)
+INPUT(a1)
+INPUT(a2)
+INPUT(a3)
+INPUT(b0)
+INPUT(b1)
+INPUT(b2)
+INPUT(b3)
+INPUT(cin)
+
+OUTPUT(s0)
+OUTPUT(s1)
+OUTPUT(s2)
+OUTPUT(s3)
+OUTPUT(cout)
+
+# stage 0
+p0 = XOR(a0, b0)
+s0 = XOR(p0, cin)
+g0 = AND(a0, b0)
+t0 = AND(p0, cin)
+c1 = OR(g0, t0)
+
+# stage 1
+p1 = XOR(a1, b1)
+s1 = XOR(p1, c1)
+g1 = AND(a1, b1)
+t1 = AND(p1, c1)
+c2 = OR(g1, t1)
+
+# stage 2
+p2 = XOR(a2, b2)
+s2 = XOR(p2, c2)
+g2 = AND(a2, b2)
+t2 = AND(p2, c2)
+c3 = OR(g2, t2)
+
+# stage 3
+p3 = XOR(a3, b3)
+s3 = XOR(p3, c3)
+g3 = AND(a3, b3)
+t3 = AND(p3, c3)
+cout = OR(g3, t3)

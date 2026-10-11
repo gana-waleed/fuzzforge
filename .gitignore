@@ -1,0 +1,19 @@
+# Build output and fuzzing work directories are not committed.
+build/
+*.o
+*.d
+
+# Fuzzing run output: live corpora, stats and logs regenerate on every run.
+# (The small seed corpora in seeds/ and minimised crash reproducers under
+#  examples/crashes/ ARE committed - see below.)
+examples/campaign/*/fuzzforge/queue/
+examples/campaign/*/fuzzforge/crashes/
+examples/campaign/*/libfuzzer/corpus/
+examples/campaign/*/libfuzzer/*.log
+examples/campaign/*/libfuzzer/crash-*
+work/
+*.tmp
+
+# Editor / OS noise.
+*.swp
+.DS_Store

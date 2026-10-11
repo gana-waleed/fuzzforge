@@ -1,0 +1,3 @@
+# FirmSeal image format
+magic="FSEL"
+version_le="\x01\x00\x00\x00"

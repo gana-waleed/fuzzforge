@@ -1,0 +1,12 @@
+# NetGuard CSV tokens
+flow_header="ts,src_ip,src_port,dst_ip,dst_port,proto,flags,bytes"
+arp_header="ts,ip,mac"
+proto_tcp="TCP"
+proto_udp="UDP"
+proto_icmp="ICMP"
+flags_syn="S"
+flags_synack="SA"
+flags_psh="PA"
+comma=","
+dot="."
+colon=":"

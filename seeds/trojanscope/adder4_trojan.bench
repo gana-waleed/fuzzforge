@@ -1,0 +1,76 @@
+# adder4_trojan.bench - TEACHING EXAMPLE of a hardware trojan.
+# Part of TrojanScope (Gana Waleed). Same 4-bit ripple-carry adder as
+# adder4.bench, plus 8 extra gates inserted at netlist level, the way a
+# malicious party in an untrusted fab or a third-party IP vendor could do it.
+#
+# TRIGGER: fires only for the single input combination
+#     a = 0101 (a3..a0 = 0,1,0,1 -> decimal 5)
+#     b = 1010 (b3..b0 = 1,0,1,0 -> decimal 10)
+# i.e. 8 specific input bits, so it is active for 1/2^8 = 1/256 of all inputs
+# (cin is not part of the trigger).
+#
+# PAYLOAD: when the trigger fires, sum bit s2 is flipped by an XOR, so
+# 5 + 10 = 15 (0b01111) comes out as 11 (0b01011), and 5 + 10 + 1 = 16
+# comes out as 20. For every other input the adder is correct, so a few
+# hundred random functional tests would most likely never notice.
+#
+# The trojan nets use neutral names (n21..n28), as an attacker would; the
+# detector never looks at names.
+
+INPUT(a0)
+INPUT(a1)
+INPUT(a2)
+INPUT(a3)
+INPUT(b0)
+INPUT(b1)
+INPUT(b2)
+INPUT(b3)
+INPUT(cin)
+
+OUTPUT(s0)
+OUTPUT(s1)
+OUTPUT(s2)
+OUTPUT(s3)
+OUTPUT(cout)
+
+# stage 0
+p0 = XOR(a0, b0)
+s0 = XOR(p0, cin)
+g0 = AND(a0, b0)
+t0 = AND(p0, cin)
+c1 = OR(g0, t0)
+
+# stage 1
+p1 = XOR(a1, b1)
+s1 = XOR(p1, c1)
+g1 = AND(a1, b1)
+t1 = AND(p1, c1)
+c2 = OR(g1, t1)
+
+# stage 2 - the original sum gate now drives n28 instead of output s2
+p2 = XOR(a2, b2)
+n28 = XOR(p2, c2)
+g2 = AND(a2, b2)
+t2 = AND(p2, c2)
+c3 = OR(g2, t2)
+
+# stage 3
+p3 = XOR(a3, b3)
+s3 = XOR(p3, c3)
+g3 = AND(a3, b3)
+t3 = AND(p3, c3)
+cout = OR(g3, t3)
+
+# ---------------- injected trojan (teaching example) ----------------
+# Inverters select the inputs that must be 0 for the trigger.
+n21 = NOT(a1)
+n22 = NOT(a3)
+n23 = NOT(b0)
+n24 = NOT(b2)
+# Two 4-input AND terms, each 1 with probability 1/16 ...
+n25 = AND(a0, n21, a2, n22)
+n26 = AND(n23, b1, n24, b3)
+# ... combined into the trigger, 1 with probability 1/256.
+n27 = AND(n25, n26)
+# Payload: flip sum bit 2 while the trigger is active.
+s2 = XOR(n28, n27)
