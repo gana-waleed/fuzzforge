@@ -69,8 +69,10 @@ def run_libfuzzer(seeds, out, secs, seed):
                 for p in out.iterdir())
     execs = 0
     for line in log.splitlines():
+        # The line is "stat::number_of_executed_units: 123": the name itself
+        # contains "::", so the value is whatever follows the LAST colon.
         if "stat::number_of_executed_units:" in line:
-            execs = int(line.split(":")[1])
+            execs = int(line.rsplit(":", 1)[1])
     return found, elapsed if found else None, execs
 
 
@@ -99,8 +101,10 @@ def main():
             results["baseline"].append((f, t and t, e))
             print(f"   baseline  : {'FOUND at %d ms' % t if f else 'not found'} ({e} execs)")
             f, t, e = run_libfuzzer(seeds, pathlib.Path(tmp) / f"lf{trial}", args.secs, seed)
+            # libFuzzer's time is wall-clock seconds; keep every tool in ms.
+            t = t * 1000 if f else None
             results["libfuzzer"].append((f, t, e))
-            print(f"   libFuzzer : {'FOUND at %.1f s' % t if f else 'not found'} ({e} execs)")
+            print(f"   libFuzzer : {'FOUND at %d ms' % t if f else 'not found'} ({e} execs)")
 
     def summarize(name, rows, unit):
         hits = [r for r in rows if r[0]]
@@ -120,7 +124,7 @@ def main():
     md.append("|--------|--------|")
     md.append(f"| **FuzzForge** (coverage-guided) | {summarize('ff', results['fuzzforge'], 'ms')} |")
     md.append(f"| dumb random baseline | {summarize('bl', results['baseline'], 'ms')} |")
-    md.append(f"| libFuzzer (same harness) | {summarize('lf', results['libfuzzer'], 's')} |")
+    md.append(f"| libFuzzer (same harness) | {summarize('lf', results['libfuzzer'], 'ms')} |")
     md.append("")
     out = ROOT / "examples" / "maze_result.md"
     out.write_text("\n".join(md) + "\n")

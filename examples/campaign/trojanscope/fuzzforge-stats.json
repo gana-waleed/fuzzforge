@@ -1,0 +1,57 @@
+{
+  "tool": "fuzzforge",
+  "seed": 1,
+  "target": "/home/claude/gana-waleed/projects/fuzzforge/build/trojanscope_ff",
+  "elapsed_ms": 600199,
+  "execs": 151036,
+  "execs_per_sec": 251.6,
+  "edges_covered": 837,
+  "edges_instrumented": 2168,
+  "corpus_size": 92,
+  "corpus_favored": 32,
+  "corpus_bytes": 52044,
+  "unique_crashes": 0,
+  "total_crashes": 0,
+  "timeouts": 0,
+  "auto_dict_tokens": 523,
+  "forkserver_restarts": 0,
+  "last_new_path_ms": 243042,
+  "crashes": [],
+  "timeline": [
+    {
+      "t_ms": 24,
+      "execs": 4,
+      "edges": 635,
+      "corpus": 4,
+      "crashes": 0
+    },
+    {
+      "t_ms": 232772,
+      "execs": 58018,
+      "edges": 837,
+      "corpus": 91,
+      "crashes": 0
+    },
+    {
+      "t_ms": 475061,
+      "execs": 116032,
+      "edges": 837,
+      "corpus": 92,
+      "crashes": 0
+    },
+    {
+      "t_ms": 600198,
+      "execs": 151036,
+      "edges": 837,
+      "corpus": 92,
+      "crashes": 0
+    },
+    {
+      "t_ms": 600199,
+      "execs": 151036,
+      "edges": 837,
+      "corpus": 92,
+      "crashes": 0
+    }
+  ]
+}

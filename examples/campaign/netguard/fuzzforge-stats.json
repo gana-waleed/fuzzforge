@@ -1,0 +1,43 @@
+{
+  "tool": "fuzzforge",
+  "seed": 1,
+  "target": "/home/claude/gana-waleed/projects/fuzzforge/build/netguard_ff",
+  "elapsed_ms": 600051,
+  "execs": 187321,
+  "execs_per_sec": 312.2,
+  "edges_covered": 288,
+  "edges_instrumented": 696,
+  "corpus_size": 110,
+  "corpus_favored": 21,
+  "corpus_bytes": 3154790,
+  "unique_crashes": 0,
+  "total_crashes": 0,
+  "timeouts": 0,
+  "auto_dict_tokens": 237,
+  "forkserver_restarts": 0,
+  "last_new_path_ms": 137320,
+  "crashes": [],
+  "timeline": [
+    {
+      "t_ms": 20,
+      "execs": 2,
+      "edges": 231,
+      "corpus": 2,
+      "crashes": 0
+    },
+    {
+      "t_ms": 600050,
+      "execs": 187321,
+      "edges": 288,
+      "corpus": 110,
+      "crashes": 0
+    },
+    {
+      "t_ms": 600051,
+      "execs": 187321,
+      "edges": 288,
+      "corpus": 110,
+      "crashes": 0
+    }
+  ]
+}

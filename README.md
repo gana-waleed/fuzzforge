@@ -153,7 +153,20 @@ dispatch - the kind of staircase blind testing never climbs. Same seeds, same
 mutation engine, same budget; the only difference is coverage feedback.
 
 <!-- MAZE_RESULT -->
-_(filled in by `make maze` -> `examples/maze_result.md`)_
+Real run on 2026-10-11: 3 trials (seeds 1-3), 120 s budget per tool per trial
+([`examples/maze_result.md`](examples/maze_result.md)).
+
+| fuzzer | found the bug | time to crash (per trial) |
+|--------|---------------|---------------------------|
+| **FuzzForge** (coverage-guided) | **3 / 3** | 17.3 s, 8.7 s, 19.8 s (mean 15.3 s) |
+| blind baseline (same engine, no coverage) | 0 / 3 | never, in about 52,000 runs per trial |
+| libFuzzer (same harness, for reference) | 3 / 3 | 0.42 s, 0.29 s, 0.13 s |
+
+The baseline ran as many inputs as FuzzForge and never got past the header
+checks. libFuzzer gets there faster because it runs the target in-process,
+so it tries far more inputs per second, and it writes the values the target
+compares against straight into its mutations, which FuzzForge only partly does
+through its auto-dictionary (see the limitations).
 
 The baseline shares FuzzForge's executor, mutators and triage - **only** the
 coverage-guided corpus is removed - so the gap is exactly the value of
@@ -168,12 +181,34 @@ metric - compare **execs/s and crashes** across tools, coverage only within a
 tool.
 
 <!-- CAMPAIGN_RESULT -->
-_(filled in by `make campaign` -> `examples/campaign/campaign.md`)_
+Real run on 2026-10-11: 600 s per tool per target, seed 1, one core each
+([`examples/campaign/campaign.md`](examples/campaign/campaign.md), per-run JSON
+next to it).
+
+| target | tool | execs | execs/s | coverage (own metric) | unique crashes |
+|--------|------|------:|--------:|----------|---------------:|
+| TrojanScope `.bench` parser | FuzzForge | 151,036 | 252 | 837 of 2,168 edges | 0 |
+| | libFuzzer | 4,696,641 | 7,814 | 1,160 counters | 0 |
+| NetGuard CSV readers | FuzzForge | 187,321 | 312 | 288 of 696 edges | 0 |
+| | libFuzzer | 265,338 | 441 | 410 counters | 0 |
+| FirmSeal image verifier | FuzzForge | 260,960 | 435 | 184 of 467 edges | 0 |
+| | libFuzzer | 126,704,381 | 210,822 | 207 counters | 0 |
+
+libFuzzer is much faster per input, and that is expected: FuzzForge forks a
+fresh ASan-instrumented process for every test case, while libFuzzer calls the
+target in-process. FuzzForge stopped finding new edges after 243 s, 137 s and
+99 s respectively, so the longer budget mostly re-confirmed what it had already
+reached.
 
 ### Bugs found in the other projects
 
 <!-- FINDINGS_SUMMARY -->
-_(see [`examples/findings.md`](examples/findings.md))_
+**No crashes.** About 132 million executions across both fuzzers, all under
+AddressSanitizer and UBSan, found no memory-safety or undefined-behaviour bug in
+the TrojanScope, NetGuard or FirmSeal parsers. The same build finds the planted
+overflow in the maze, so the detector works; the parsers held up. What ten
+minutes cannot prove, and why FirmSeal's HMAC is a deliberate wall, is in
+[`examples/findings.md`](examples/findings.md).
 
 ## Design decisions
 
