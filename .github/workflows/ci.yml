@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: tests + the fuzzer under ASan/UBSan
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: fuzzforge
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: fuzzforge
+      - uses: actions/checkout@v4
+        with:
+          repository: gana-waleed/trojanscope
+          path: trojanscope
+      - uses: actions/checkout@v4
+        with:
+          repository: gana-waleed/netguard
+          path: netguard
+      - uses: actions/checkout@v4
+        with:
+          repository: gana-waleed/firmseal
+          path: firmseal
+      - run: sudo apt-get update && sudo apt-get install -y clang libclang-rt-18-dev
+      - run: make test
+      - run: make asan
+      - run: make harnesses

@@ -1,5 +1,9 @@
 # FuzzForge
 
+[![CI](https://github.com/gana-waleed/fuzzforge/actions/workflows/ci.yml/badge.svg)](https://github.com/gana-waleed/fuzzforge/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-063a78) [![Portfolio](https://img.shields.io/badge/portfolio-gana--waleed.vercel.app-0c4486)](https://gana-waleed.vercel.app) [![More projects](https://img.shields.io/badge/more%20projects-%40gana--waleed-04305f)](https://github.com/gana-waleed)
+
+> Builds against [TrojanScope](https://github.com/gana-waleed/trojanscope), [NetGuard](https://github.com/gana-waleed/netguard), [FirmSeal](https://github.com/gana-waleed/firmseal), another of my projects: clone them next to this repository (the Makefile looks in `../`).
+
 **A coverage-guided fuzzer written from scratch in C, then pointed at the
 other projects in this portfolio to find their bugs before anyone else
 does.** It implements the machinery behind AFL/libFuzzer - compiler
