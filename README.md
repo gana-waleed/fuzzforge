@@ -16,7 +16,7 @@ systems: securing systems from the transistor to the browser*. Fuzzing is a
 defensive activity: you fuzz **your own** code to find the memory-safety and
 undefined-behaviour bugs an attacker would otherwise find first.
 
-Author: **Gana Waleed** (Computer Engineering, Egyptian Chinese University,
+Author: **Gana Waleed** (Software Engineering, Egyptian Chinese University,
 class of 2027). MIT licensed.
 
 > Status: works on Linux / x86-64 with clang 18. Single core, no snapshotting,
